@@ -1,3 +1,4 @@
+import { poprawneSzydelko } from './model/szydelko.js';
 // Zapis na telefonie: projekty w IndexedDB, ustawienia w localStorage.
 let baza;
 const otworz = () => baza ??= new Promise((ok, zle) => { const r = indexedDB.open('druty', 1); r.onupgradeneeded = () => r.result.createObjectStore('projekty', { keyPath: 'id' }); r.onsuccess = () => ok(r.result); r.onerror = () => { baza = null; zle(r.error); }; });
@@ -14,6 +15,7 @@ export function zmienUstawienia(z) { const u = { ...ustawienia(), ...z }; localS
 
 /** Sprawdza plik kopii zapasowej, zanim cokolwiek trafi do bazy. */
 export function poprawnyProjekt(p) {
+  if (p?.typ === 'szydelko') return poprawneSzydelko(p);
   return !!p && typeof p === 'object' && ['oczka', 'kolor'].includes(p.typ) && typeof p.nazwa === 'string' && Array.isArray(p.komorki) && p.komorki.length > 0 && p.komorki.length <= 1000 && Array.isArray(p.komorki[0]) && p.komorki.every((r) => Array.isArray(r) && r.length === p.komorki[0].length && r.length <= 1000 && r.every((c) => (p.typ === 'kolor' ? Number.isInteger(c) && c >= 0 && c < (p.paleta?.length ?? 0) : typeof c === 'string' && c.length === 1)))
     && (p.typ !== 'kolor' || p.paleta.every((k) => /^#[0-9a-f]{6}$/i.test(k.hex)));
 }

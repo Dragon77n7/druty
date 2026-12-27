@@ -1,0 +1,16 @@
+// Własne rysunki do lekcji szydełkowania: szydełko, pętelki na nim i oczka poniżej.
+const nit = (d, kl = '', gr = 9) => `<path class="nit-o ${kl}" d="${d}" stroke-width="${gr + 3}"/><path class="nit ${kl}" d="${d}" stroke-width="${gr}"/>`;
+const txt = (x, y, t, a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const svg = (t, opis, h = 200) => `<svg class="rysunek" viewBox="0 0 320 ${h}" role="img" aria-label="${opis}">${t}</svg>`;
+/** Szydełko: trzonek z prawej, haczyk z lewej (x = czubek). */
+const hak = (x, y) => `<path class="drut" d="M${x + 4} ${y - 7}Q${x - 6} ${y - 5} ${x - 5} ${y + 3}Q${x - 3} ${y + 11} ${x + 8} ${y + 9}L${x + 20} ${y + 5}L${x + 10} ${y + 2}Q${x + 9} ${y - 1} ${x + 14} ${y - 2}L${x + 30} ${y + 1}L${x + 38} ${y + 7}L318 ${y + 7}L318 ${y - 7}Z"/>`;
+const petla = (x, y, kl = '') => nit(`M${x - 5} ${y + 34}C${x - 13} ${y + 16} ${x - 12} ${y - 16} ${x} ${y - 16}C${x + 12} ${y - 16} ${x + 13} ${y + 16} ${x + 5} ${y + 34}`, kl);
+const ogniwo = (x, y, kl = '') => nit(`M${x - 13} ${y}C${x - 6} ${y - 11} ${x + 8} ${y - 11} ${x + 14} ${y}C${x + 8} ${y + 11} ${x - 6} ${y + 11} ${x - 13} ${y}`, kl, 6);
+/** n pętelek na szydełku, w tym `nowe` wyróżnione; ile = długość łańcuszka pod spodem. */
+function scena(n, { nowe = 0, narzut = false, opis = '', podpis = '' } = {}) {
+  const y = 62; let t = ''; for (let i = 0; i < 9; i++) t += ogniwo(28 + i * 28, 140); t += nit('M8 112C30 96 52 92 74 86', 'n2', 7); t += hak(66, y);
+  for (let i = 0; i < n; i++) t += petla(122 + i * 32, y, i < nowe ? 'n2' : ''); if (narzut) t += nit(`M66 ${y + 34}C74 ${y + 8} 78 ${y - 22} 90 ${y - 17}C100 ${y - 10} 96 ${y + 14} 86 ${y + 30}`, 'n2', 7); return svg(t + txt(160, 186, podpis || `Na szydełku: ${n} ${n === 1 ? 'pętelka' : n < 5 ? 'pętelki' : 'pętelek'}`), opis || podpis);
+}
+const lancuszek = () => { let t = ''; for (let i = 0; i < 6; i++) t += ogniwo(34 + i * 28, 96); t += nit('M196 96C214 84 222 60 236 58', '', 7) + hak(214, 52) + petla(262, 52); for (let i = 0; i < 6; i++) t += txt(34 + i * 28, 134, String(i + 1)); return svg(t + txt(160, 176, 'Pętelki na szydełku nie liczysz'), 'Łańcuszek z sześciu oczek, liczony bez pętelki na szydełku'); };
+const miejsca = () => { let t = ''; for (let i = 0; i < 4; i++) t += ogniwo(34 + i * 28, 120); t += nit('M176 122C190 60 268 60 284 122', '', 8); const g = '<defs><marker id="grotSz" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path class="grot" d="M0 0L10 5L0 10Z"/></marker></defs>'; return svg(g + t + '<path class="strz" d="M62 60L62 98" marker-end="url(#grotSz)"/><path class="strz" d="M230 34L230 100" marker-end="url(#grotSz)"/>' + txt(62, 48, 'w oczko') + txt(230, 24, 'w łuk') + txt(160, 180, 'W oczko albo w dziurę pod łańcuszkiem'), 'Wbicie w oczko i wbicie w łuk'); };
+export const RYS_SZ = { lancuszek, miejsca, p1: () => scena(1), p1n: () => scena(1, { narzut: true, podpis: 'Złap nitkę haczykiem' }), p2: () => scena(2, { nowe: 1 }), p2n: () => scena(2, { narzut: true, podpis: 'Złap nitkę i przeciągnij przez obie' }), p3: () => scena(3, { nowe: 1 }), p3n: () => scena(3, { narzut: true, podpis: 'Złap nitkę i przeciągnij przez dwie' }), p4: () => scena(4, { nowe: 1 }) };

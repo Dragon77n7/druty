@@ -1,6 +1,6 @@
 // Dzięki temu plikowi aplikacja działa bez internetu.
 // Listę i numer wersji wpisuje program narzedzia/lista-plikow.mjs – nie zmieniaj ich ręcznie.
-const WERSJA = 'druty-9d17a07b5b';
+const WERSJA = 'druty-87d3965d90';
 const PLIKI = [
   './',
   'index.html',
@@ -12,9 +12,12 @@ const PLIKI = [
   'ikony/ikona.svg',
   'js/ai.js',
   'js/app.js',
+  'js/dane/lekcje-szydelko.js',
   'js/dane/lekcje.js',
+  'js/dane/rysunki-szydelko.js',
   'js/dane/rysunki.js',
   'js/dane/slownik.js',
+  'js/dane/wzory-szydelko.js',
   'js/dane/wzory.js',
   'js/eksport.js',
   'js/magazyn.js',
@@ -22,9 +25,11 @@ const PLIKI = [
   'js/model/rozmiar.js',
   'js/model/schemat.js',
   'js/model/symbole.js',
+  'js/model/szydelko.js',
   'js/obraz/analiza-zdjecia.js',
   'js/obraz/analiza.js',
   'js/obraz/czytaj-schemat.js',
+  'js/obraz/czytaj-szydelko.js',
   'js/obraz/dzianina.js',
   'js/obraz/fizyka.js',
   'js/obraz/geometria.js',
@@ -46,10 +51,14 @@ const PLIKI = [
   'js/ui/kurs.js',
   'js/ui/nowy.js',
   'js/ui/odczyt.js',
+  'js/ui/okrazenia.js',
   'js/ui/propozycja.js',
   'js/ui/rozmiar.js',
   'js/ui/rysuj.js',
   'js/ui/start.js',
+  'js/ui/szydelko-foto.js',
+  'js/ui/szydelko-rys.js',
+  'js/ui/szydelko.js',
   'js/ui/wzory.js',
 ];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(WERSJA).then((c) => c.addAll(PLIKI.map((p) => new Request(p, { cache: 'reload' })))).then(() => self.skipWaiting())));

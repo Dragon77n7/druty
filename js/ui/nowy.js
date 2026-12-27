@@ -4,6 +4,12 @@ import { wczytajZdjecie, piksele, kadrowanie, wybierakZdjecia, rogiProstokata } 
 import { wyprostuj, znajdzDzianine, znajdzKartke } from '../obraz/geometria.js';
 import { naKolory, ileRzedow, nazwaKoloru } from '../obraz/kolor.js';
 import { pokazPropozycje } from './propozycja.js';
+import { ekranCzytajSz, ekranObrazekSz } from './szydelko-foto.js';
+import { ekranOkrazenia, obrazOkr } from './okrazenia.js';
+import { pustySzydelko } from './szydelko.js';
+import { nowySzydelko, ksztaltOkr } from '../model/szydelko.js';
+import { obrazSzydelka } from './szydelko-rys.js';
+import { wzorSz, zrobSz } from '../dane/wzory-szydelko.js';
 import { pokazOdczyt } from './odczyt.js';
 import { nowySchemat, dlugieNitki } from '../model/schemat.js';
 import { ileOczek, odmien } from '../model/symbole.js';
@@ -11,16 +17,23 @@ import { obrazDzianiny, obrazSchematu } from './rysuj.js';
 import { zapiszProjekt } from '../magazyn.js';
 
 const idz = (h) => { location.hash = h; };
+export { ekranOkrazenia, ekranCzytajSz, ekranObrazekSz };
 export function ekranNowy() {
   const karta = (href, tyt, op, rys) => el('a.wybor-trybu', { href }, rys, el('span', el('strong', tyt), el('span', op)));
   const mini = (w, typ, pal) => { const s = nowySchemat({ typ, paleta: pal, komorki: [...w].reverse().map((r) => [...r].map((c) => (typ === 'kolor' ? +c : c))) }); return obrazSchematu(s, { k: 13, numery: false }); };
-  return el('main.ekran', el('h1', 'Nowy schemat'),
+  return el('main.ekran', el('h1', 'Nowy schemat'), el('h2', 'Na druty'),
     karta('#/nowy/kolor', 'Obrazek na wzór kolorowy', 'Zdjęcie, rysunek albo logo zamieni się w kolorową kratkę do żakardu lub intarsji.', mini(['0100010', '1110111', '1111111', '0111110', '0011100', '0001000'], 'kolor', [{ hex: '#fbeef0' }, { hex: '#c22f4e' }])),
     karta('#/nowy/dzianina', 'Zdjęcie dzianiny na schemat', 'Aplikacja odszuka dziurki i oczka, zaproponuje schemat, a poprawki zrobisz palcem.', mini(['||oAo||', '|o/|so|', 'o/|||so'], 'oczka')),
     karta('#/nowy/schemat', 'Zdjęcie schematu', 'Masz schemat na kartce albo w gazecie? Aplikacja przeczyta kratki i poprowadzi Cię rząd po rzędzie.', mini(['o|/-s|o', '|o/-so|', '||/-s||'], 'oczka')),
-    karta('#/nowy/pusty', 'Pusty schemat', 'Narysuj własny wzór od zera, kratka po kratce.', mini(['|||||||', '|||||||', '|||||||'], 'oczka')));
+    karta('#/nowy/pusty', 'Pusty schemat', 'Narysuj własny wzór od zera, kratka po kratce.', mini(['|||||||', '|||||||', '|||||||'], 'oczka')),
+    el('h2', 'Na szydełko'),
+    karta('#/nowy/szydelko', 'Zdjęcie schematu na szydełko', 'Kółka, krzyżyki i słupki z rysunku zamienią się w instrukcję rząd po rzędzie.', obrazSzydelka(zrobSz(wzorSz('sz-muszelki'), 2, 3), { k: 9, numery: false })),
+    karta('#/nowy/obrazek-szydelko', 'Obrazek na szydełko', 'Zdjęcie albo rysunek zamieni się w siatkę z pełnych kratek albo w kolorowe półsłupki.', obrazSzydelka(zrobSz(wzorSz('sz-serce')), { k: 4, numery: false, tryb: 'wloczka', kolor: '#efe6d2' })),
+    karta('#/nowy/okrazenia', 'Koło, kula, czapka, koszyk', 'Podaj wielkość, a dostaniesz opis okrążenie po okrążeniu.', obrazOkr(ksztaltOkr({ ksztalt: 'kolo', okr: 5 }), { k: 9, numery: false })),
+    karta('#/nowy/pusty-szydelko', 'Własny wzór na szydełko', 'Ułóż rzędy samodzielnie, a aplikacja policzy oczka.', obrazSzydelka(nowySzydelko({ ...pustySzydelko() }), { k: 9, numery: false })));
 }
 
+export async function ekranPustySz() { const s = nowySzydelko({ nazwa: 'Mój wzór na szydełko', ...pustySzydelko() }); await zapiszProjekt(s); history.replaceState(null, '', `#/szedytor/${s.id}`); return (await import('./szydelko.js')).ekranEdytorSz(s.id); }
 export function ekranPusty() {
   let typ = 'oczka', w = 20, h = 20;
   return el('main.ekran', el('h1', 'Pusty schemat'), wybor('Rodzaj', [['oczka', 'Oczka (ażur, warkocze)'], ['kolor', 'Kolory']], typ, (v) => { typ = v; }),
@@ -91,6 +104,6 @@ export function ekranCzytaj() {
     kor.replaceChildren(el('h1', 'Zaznacz schemat'), el('p', 'Ustaw rogi ramki dokładnie na rogach siatki. Numery rzędów i opisy zostaw poza ramką.'), kadr,
       el('div.rzad-przyciskow', el('button.duzy#czytaj', { type: 'button', onclick: () => { pokazOdczyt(kor, wyprostuj(piksele(zdj), kadr.rogi(), 1000), () => krok(kadr.rogi())); window.scrollTo(0, 0); } }, 'Czytaj schemat'), el('button.duzy.cichy', { type: 'button', onclick: poczatek }, 'Inne zdjęcie')));
   };
-  function poczatek() { kor.replaceChildren(el('h1', 'Zdjęcie schematu'), el('p', 'Połóż kartkę płasko i zrób ostre zdjęcie z góry. Schemat musi mieć kratki, a w każdej kratce jeden znak.'), el('p.podpowiedz', 'Schematy szydełkowe (łańcuszki i słupki bez kratek) to co innego. Tych aplikacja nie czyta.'), wybierakZdjecia(start)); }
+  function poczatek() { kor.replaceChildren(el('h1', 'Zdjęcie schematu'), el('p', 'Połóż kartkę płasko i zrób ostre zdjęcie z góry. Schemat musi mieć kratki, a w każdej kratce jeden znak.'), el('p.podpowiedz', 'Schematy szydełkowe (łańcuszki i słupki bez kratek) to co innego. Do nich służy osobny ekran: ', el('a', { href: '#/nowy/szydelko' }, 'Zdjęcie schematu na szydełko'), '.'), wybierakZdjecia(start)); }
   poczatek(); kor.start = start; if (przekazane) { const z = przekazane; przekazane = null; start(z); } return kor;
 }

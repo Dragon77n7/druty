@@ -1,5 +1,6 @@
 // Jedna analiza zdjęcia dzianiny krok po kroku. Wyniki to zwykłe dane (bez funkcji), więc można je przesłać z robotnika do ekranu.
 import { czytajSchemat } from './czytaj-schemat.js';
+import { czytajSzydelko } from './czytaj-szydelko.js';
 import { znajdzSiatke, rozpoznaj, przelaczDziurke, ustawDziurki } from './analiza.js';
 import { podobneFaktury } from './motyw-faktury.js';
 import { obroc } from './geometria.js';
@@ -29,5 +30,7 @@ export function nowaAnaliza() {
     przerwij() { zlecenie++; },
     /** Czyta narysowany schemat (kratki ze znakami). */
     schemat({ img, opcje }) { return czytajSchemat(img, opcje); },
+    /** Czyta schemat szydełkowy (kółka, krzyżyki, słupki). */
+    szydelko({ img }) { return czytajSzydelko(img); },
   };
 }

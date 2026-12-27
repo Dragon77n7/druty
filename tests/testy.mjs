@@ -72,7 +72,7 @@ for (const w of WZORY) {
   for (const i of instrukcje(s)) t(`${w.id}: opis rzędu ${i.nr}`, i.tekst && !/undefined|NaN|\?/.test(i.tekst), i.tekst);
   t(`${w.id}: wstęp`, wstepOpisu(s).startsWith('Nabierz'));
 }
-for (const plik of ['testy-obraz.mjs', 'testy-dzianie.mjs', 'testy-pliki.mjs']) if (fs.existsSync(path.join(ROOT, 'tests', plik))) await (await import('./' + plik)).default(t, ROOT);
+for (const plik of ['testy-obraz.mjs', 'testy-dzianie.mjs', 'testy-pliki.mjs', 'testy-szydelko.mjs']) if (fs.existsSync(path.join(ROOT, 'tests', plik))) await (await import('./' + plik)).default(t, ROOT);
 
 console.log(`${zle ? '✗' : '✓'} ${ok} sprawdzeń dobrych, ${zle} złych`);
 process.exitCode = zle ? 1 : 0;

@@ -1,6 +1,6 @@
 # Druty
 
-Aplikacja na telefon (PWA), która zamienia zdjęcie w schemat na druty. Działa w przeglądarce, bez serwera i po pierwszym otwarciu bez internetu.
+Aplikacja na telefon (PWA), która zamienia zdjęcie w schemat na druty albo szydełko. Działa w przeglądarce, bez serwera i po pierwszym otwarciu bez internetu.
 
 ## Uruchomienie na komputerze
 1. Zainstaluj [Node.js](https://nodejs.org) (jeśli jeszcze go nie ma).
@@ -11,7 +11,7 @@ Na telefon trafia przez GitHub Pages: patrz [PUBLIKACJA.md](PUBLIKACJA.md).
 ## Co gdzie jest
 | Folder | Zawartość |
 |---|---|
-| `js/model` | schemat, symbole, rachunek oczek, opis słowny, rozmiar robótki |
+| `js/model` | schemat, szydełko (rzędy, liczenie oczek, układ rysunku), symbole, rachunek oczek, opis słowny, rozmiar robótki |
 | `js/obraz` | analiza zdjęć: kolory, perspektywa, dziurki, faktura, czytanie narysowanych schematów; `robotnik.js` liczy w tle |
 | `js/ui` | ekrany, edytor, tryb dziergania, rysowanie |
 | `js/dane` | wzory, lekcje, rysunki, słownik |

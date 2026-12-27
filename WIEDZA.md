@@ -45,7 +45,7 @@ Notatki własnymi słowami. Z podanych stron nie skopiowano tekstów, zdjęć an
 
 ## Czytanie narysowanego schematu
 - `js/obraz/czytaj-schemat.js` szuka linii kratek, dzieli kratki na grupy podobnych znaków i zgaduje znaczenie każdej grupy. Niepewne znaki dobiera tak, żeby w kolejnych rzędach zgadzała się liczba oczek. Znaczenie potwierdza człowiek, bo każdy autor rysuje znaki po swojemu.
-- Schematy szydełkowe nie mają kratek, więc aplikacja ich nie czyta.
+- Schematy szydełkowe nie mają kratek. Czyta je osobna część programu, opisana niżej w „Szydełko”.
 
 ## Zmierzona trafność (26.12.2026)
 Pomiar: `npm run test:zdjecia` i narzędzia w `tests/lokalne`. Cudze zdjęcia służą tylko do pomiaru na tym komputerze.
@@ -67,3 +67,24 @@ Pomiar: `npm run test:zdjecia` i narzędzia w `tests/lokalne`. Cudze zdjęcia s�
 - Schemat ze zdjęcia samej dzianiny to szkic. Wzorcowe schematy są tylko do dwóch zdjęć, więc na innych wynik może być gorszy albo lepszy.
 - Zdjęcie `zrób` nie ma wzorca, więc trafności nie zmierzono. Zdjęcie ma podpis, że utworzyła je sztuczna inteligencja, więc taki wzór może nie dać się wydziergać.
 - Na obrazach narysowanych przez samą aplikację wyniki są dużo lepsze (dziurki 100%), ale to łatwiejsze zadanie niż prawdziwe zdjęcie.
+
+## Szydełko
+- Oczka od najniższego: ścisłe, półsłupek, półsłupek nawijany, słupek, słupek podwójny, słupek potrójny. Każde owinięcie nitki przed wbiciem dodaje wysokość.
+- Łańcuszek na początku rzędu: 1 przy półsłupkach (nie liczy się), 2 przy nawijanych, 3 przy słupkach, 4 przy podwójnych (zwykle liczy się jako pierwsze oczko).
+- Nazwy bywają różne. Aplikacja używa nazw z polskiej Wikipedii (półsłupek = single crochet). Część tłumaczonych wzorów nazywa to samo „oczkiem ścisłym”. Nazwy amerykańskie i brytyjskie też są przesunięte o jedno oczko.
+- Schemat czyta się od dołu, rząd 1 od prawej, następny od lewej. Dół znaku pokazuje miejsce wbicia. Znaki schodzące się na dole to kilka oczek w jednym, a schodzące się u góry to oczka przerobione razem.
+- Filet: kratka to słupek i 2 oczka łańcuszka (pusta) albo 3 słupki (pełna). Szerokość: 3 × kratki + 1.
+- Program najpierw szuka kółek łańcuszka (białe wnętrza o kształcie elipsy), potem prostych kresek z ukośnikami i krzyżyków, a na końcu układa znaki w rzędy od dołu.
+
+### Zmierzona trafność czytania schematów szydełkowych (27.12.2026)
+- Schematy narysowane przez aplikację, także małe, przekrzywione i z cieniem: 12 wzorów w 3 odmianach, wszystkie rzędy dobrze. To łatwe rysunki, bo program był na nich strojony.
+- Prawdziwy schemat z internetu (6 rzędów): rzędy 1–4 dobrze. Wyżej autor zostawił na rysunku przerwę zamiast powtórzonych rzędów, więc dwa górne rzędy wymagają poprawki. Aplikacja o tym ostrzega.
+- Mały zrzut ekranu ze znakiem wodnym na środku (10 rzędów, około 300 znaków): większość znaków znaleziona, ale w każdym rzędzie trzeba coś poprawić.
+- Okrągłych serwetek i zdjęć samej robótki szydełkowej program nie czyta.
+
+Źródło nazw: https://pl.wikipedia.org/wiki/Szyde%C5%82kowanie
+
+### W okrążeniach
+- Płaskie koło z półsłupków: 6 oczek na start i 6 więcej w każdym okrążeniu. Ze słupków: 12 i 12, bo słupek jest wyższy.
+- Kula: tyle samo okrążeń z dodawaniem, prostych i ze zmniejszaniem. Czapka: koło do potrzebnego obwodu (około 3 cm mniej niż głowa), potem prosto.
+- To przeliczenia dla przeciętnych oczek. Kto robi bardzo ciasno albo luźno, musi je dopasować do swojej próbki.
