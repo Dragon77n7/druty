@@ -88,3 +88,12 @@ Pomiar: `npm run test:zdjecia` i narzędzia w `tests/lokalne`. Cudze zdjęcia s�
 - Płaskie koło z półsłupków: 6 oczek na start i 6 więcej w każdym okrążeniu. Ze słupków: 12 i 12, bo słupek jest wyższy.
 - Kula: tyle samo okrążeń z dodawaniem, prostych i ze zmniejszaniem. Czapka: koło do potrzebnego obwodu (około 3 cm mniej niż głowa), potem prosto.
 - To przeliczenia dla przeciętnych oczek. Kto robi bardzo ciasno albo luźno, musi je dopasować do swojej próbki.
+
+## Techniki na druty (27.12.2026)
+- Katalog jest w `js/dane/techniki.js`: grupy, kroki, powiązane wzory i techniki. Opisy i rysunki są własne.
+- Oczko podwójne w niemieckich rzędach skróconych: nitka z przodu, zdjąć jak do lewego, pociągnąć nitkę nad drutem do tyłu. Potem obie nogi przerabia się razem. Wzór pisany na owijanie wymaga jednego oczka więcej przed zawrotem.
+- Zszywanie oczek: przód „prawe zsuń, lewe zostaw”, tył „lewe zsuń, prawe zostaw”.
+- Pięta na 30 oczek: 17 prawych, przeciągnięcie, 1 prawe, a z powrotem 5 lewych, 2 razem na lewo, 1 lewe. Po zakręcie zostaje 18 oczek.
+- Mozaika: jeden wiersz schematu to dwa rzędy jednym kolorem. Kratkę drugiego koloru zdejmuje się, więc pod nią musi być ten sam kolor. Aplikacja tego pilnuje.
+- Rozcinać (steek) wolno tylko wełnę, która się filcuje.
+- Źródła: [Garnstudio](https://www.garnstudio.com/videos.php?lang=pl), [gathered.how](https://www.gathered.how/knitting-and-crochet/knitting/how-to-graft-knitting-with-kitchener-stitch), [Interweave](https://interweave.com/article/knitting/how-to-knit-german-short-rows-make-double-stitch), [Knitty](https://knitty.com/ISSUEspring06/FEATmagiccaston.html), [Purl Soho](https://www.purlsoho.com/create/horizontal-one-row-buttonhole/), [Knotions](https://knotions.com/tutorial-mosaic-knitting-chart-how-to-read/), [Modern Daily Knitting](https://moderndailyknitting.com/?p=96666), [Nimble Needles](https://nimble-needles.com/stitches/how-to-double-knit-for-beginners/), [Kate Davies](https://katedaviesdesigns.com/2012/04/29/steeks-1-introduction).

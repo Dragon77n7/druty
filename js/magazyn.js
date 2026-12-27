@@ -9,7 +9,7 @@ export const wczytajProjekt = (id) => akcja('readonly', (m) => m.get(id));
 export const usunProjekt = (id) => akcja('readwrite', (m) => m.delete(id));
 export async function listaProjektow() { return (await akcja('readonly', (m) => m.getAll())).sort((a, b) => b.zmieniono - a.zmieniono); }
 
-const DOMYSLNE = { motyw: 'auto', praweJakoKreska: true, kluczAI: '', modelAI: 'claude-opus-5-6', lekcje: [] };
+const DOMYSLNE = { motyw: 'auto', praweJakoKreska: true, kluczAI: '', modelAI: 'claude-opus-5-6', lekcje: [], techniki: [] };
 export function ustawienia() { try { return { ...DOMYSLNE, ...JSON.parse(localStorage.getItem('druty.ustawienia') || '{}') }; } catch { return { ...DOMYSLNE }; } }
 export function zmienUstawienia(z) { const u = { ...ustawienia(), ...z }; localStorage.setItem('druty.ustawienia', JSON.stringify(u)); return u; }
 

@@ -1,6 +1,7 @@
 // Biblioteka wzorów i lista projektów.
 import { el, ikona, powiedz, zapytaj, pobierz } from './dom.js';
 import { WZORY, ODMIANY, KATEGORIE, TRUDNOSC, schematWzoru, wzor } from '../dane/wzory.js';
+import { technikiWzoru } from '../dane/techniki.js';
 import { obrazDzianiny, obrazSchematu } from './rysuj.js';
 import { technika } from './szydelko.js';
 import { obrazSzydelka } from './szydelko-rys.js';
@@ -11,7 +12,7 @@ import { zapiszProjekt, listaProjektow, usunProjekt, poprawnyProjekt } from '../
 import { nowySchemat, noweId, liczbaRzedow, napraw } from '../model/schemat.js';
 import { SYMBOLE, ileOczek, odmien } from '../model/symbole.js';
 
-const BARWY = { tekstury: '#d9a05b', azur: '#5fa8a0', warkocze: '#8e6bb0' };
+const BARWY = { tekstury: '#d9a05b', sciagacze: '#6f8fc4', wypukle: '#c9707f', azur: '#5fa8a0', warkocze: '#8e6bb0' };
 export function miniatura(s, kat = 'azur', oczko = 9, szer = 26, rzedow = 34) { const p = s.powt, pw = p ? p.x1 - p.x0 + 1 : s.w, h = liczbaRzedow(s); return obrazDzianiny(s, { oczko, kolor: BARWY[kat] ?? BARWY.azur, razyX: p ? Math.max(falujacy(s) && pw < 24 ? 2 : 1, Math.ceil((szer - (falujacy(s) ? 0 : s.w - pw)) / pw)) : 1, razyY: p ? Math.max(1, Math.ceil(rzedow / h)) : 1 }); }
 let filtr = { kat: '', trud: 0, szukaj: '' };
 export function ekranWzory() {
@@ -29,7 +30,7 @@ export function ekranWzor(id) {
   return el('main.ekran.szeroki', el('a.powrot', { href: '#/wzory' }, ikona('wstecz', 18), 'Wzory'), el('h1', w.nazwa), el('p', el('span.trud', { 'data-t': String(w.trud) }, TRUDNOSC[w.trud]), ` ${w.opis}`), el('p.info', `Pasuje na: ${w.na}.`),
     el('div.rzad-przyciskow', el('button.duzy#wzor-dziergaj', { type: 'button', onclick: () => nowy('dziergaj') }, 'Dziergaj'), el('button.duzy.cichy#wzor-edytor', { type: 'button', onclick: () => nowy('edytor') }, 'Otwórz w edytorze')),
     rozmiary.length ? el('div.pole', el('span.pole-nazwa', 'Szerokość motywu'), el('div.zetony', rozmiary.map((q) => el('a.zeton', { href: `#/wzor/${q.id}`, 'aria-current': q.id === w.id ? 'true' : null }, ileOczek(szerMotywu(q)))))) : '',
-    el('div.dwie', el('div', el('h2', 'Tak to wygląda'), el('div.podglad-pole', m)), el('div', el('h2', 'Schemat'), el('div.podglad-pole', sch), el('p.podpowiedz', s.tylkoPrawa ? 'Schemat pokazuje tylko rzędy nieparzyste. Rzędy parzyste są w opisie.' : 'Czytaj od dołu. Rzędy z numerem po prawej czytaj od prawej do lewej, a z numerem po lewej od lewej do prawej.'))), el('h2', 'Ile oczek nabrać?'), kalkulator(s, (r) => { roz = r; }), el('h2', 'Opis słowny'), opisSlowny(s));
+    el('div.dwie', el('div', el('h2', 'Tak to wygląda'), el('div.podglad-pole', m)), el('div', el('h2', 'Schemat'), el('div.podglad-pole', sch), el('p.podpowiedz', s.mozaika ? 'Jeden wiersz schematu to dwa rzędy tym samym kolorem. Kolor rzędu pokazują kratki na brzegach.' : s.tylkoPrawa ? 'Schemat pokazuje tylko rzędy nieparzyste. Rzędy parzyste są w opisie.' : 'Czytaj od dołu. Rzędy z numerem po prawej czytaj od prawej do lewej, a z numerem po lewej od lewej do prawej.'))), el('h2', 'Ile oczek nabrać?'), kalkulator(s, (r) => { roz = r; }), el('h2', 'Opis słowny'), opisSlowny(s), technikiWzoru(w.id).length ? [el('h2', 'Techniki do tego wzoru'), el('div.zetony', technikiWzoru(w.id).map((t) => el('a.zeton', { href: t.lekcja ? `#/kurs/${t.lekcja}` : `#/technika/${t.id}` }, t.nazwa)))] : '');
 }
 
 export async function ekranProjekty() {

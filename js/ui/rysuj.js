@@ -103,7 +103,7 @@ export function obrazDzianiny(s, { oczko = 12, kolor = '#4a8fa8', tlo = '#3b2f2a
   const pion = []; for (let i = 0; i < razyY; i++) for (let y = 0; y < s.h; y++) pion.push(y);
   for (const y of pion) {
     const r = X.map((x) => s.komorki[y][x]); rzedy.push({ r, kol: s.typ === 'kolor' });
-    if (s.tylkoPrawa) rzedy.push({ r: powrot(r), powrot: true });
+    if (s.tylkoPrawa) rzedy.push(s.typ === 'kolor' ? { r, kol: true } : { r: powrot(r), powrot: true });
   }
   const pr = s.probka ?? { oczka: 20, rzedy: 28 }, w = oczko, h = oczko * Math.max(0.55, Math.min(1, pr.oczka / pr.rzedy)), W = X.length, H = rzedy.length, c = document.createElement('canvas');
   c.width = Math.ceil(W * w); c.height = Math.ceil(H * h + h * 0.5); const g = c.getContext('2d'); g.lineCap = 'round'; g.fillStyle = s.typ === 'kolor' ? odcien(s.paleta[0]?.hex ?? '#888888', -0.45) : odcien(kolor, -0.55); g.fillRect(0, 0, c.width, c.height);
@@ -121,17 +121,20 @@ export function obrazDzianiny(s, { oczko = 12, kolor = '#4a8fa8', tlo = '#3b2f2a
       else if (id === 'o') wierzch2.push(() => { g.beginPath(); g.ellipse(px + w / 2, y + h * 0.35, w * 0.4, h * 0.72, 0, 0, 7); g.fillStyle = tlo; g.fill(); g.strokeStyle = odcien(k, -0.38); g.lineWidth = w * 0.2; g.stroke(); g.strokeStyle = odcien(k, 0); g.lineWidth = w * 0.13; g.stroke(); });
       else if (id === '/' || id === 'Z') { v(px, y, k, 0.3); noga(px - w * 0.2, y + h * 1.2, px + w * 0.85, y, k, 0.42); } else if (id === 's' || id === 'S') { v(px, y, k, -0.3); noga(px + w * 1.2, y + h * 1.2, px + w * 0.15, y, k, 0.42); }
       else if (id === 'A' || id === 'M') { noga(px - w * 0.45, y + h * 1.2, px + w * 0.35, y, k); noga(px + w * 1.45, y + h * 1.2, px + w * 0.65, y, k); v(px, y, k, 0, 0.8); }
-      else if (id === 'b') { v(px, y, k); g.fillStyle = odcien(k, -0.35); g.beginPath(); g.arc(px + w / 2, y + h * 0.5, w * 0.62, 0, 7); g.fill(); g.fillStyle = odcien(k, 0.12); g.beginPath(); g.arc(px + w * 0.45, y + h * 0.42, w * 0.46, 0, 7); g.fill(); }
+      else if (id === 'w') { v(px, y, k); wierzch2.push(() => { for (const [f, o] of [[0.62, -0.42], [0.44, 0.02], [0.14, 0.3]]) { g.strokeStyle = odcien(k, o); g.lineWidth = h * f; g.beginPath(); g.moveTo(px - w * 0.02, y + h * 0.55); g.lineTo(px + w * 1.02, y + h * 0.55); g.stroke(); } }); }
+      else if (id === 'v') { v(px, y, k); wierzch2.push(() => { const cx = px + w / 2; noga(cx - w * 0.38, y - h * 0.15, cx - w * 0.05, y + h * 2.1, k, 0.46); noga(cx + w * 0.38, y - h * 0.15, cx + w * 0.05, y + h * 2.1, k, 0.46); }); }
+      else if (id === '3' && r[x + 1] === '.') wierzch2.push(() => { const cx = px + w * 1.5, cy = y - h * 0.4; for (const [f, o] of [[1.5, -0.5], [1.32, -0.12]]) { g.fillStyle = odcien(k, o); g.beginPath(); g.ellipse(cx, cy, w * f, h * f * 1.25, 0, 0, 7); g.fill(); } for (const [a, b] of [[-0.8, -0.5], [0, -0.75], [0.8, -0.5], [-0.75, 0.45], [0.05, 0.3], [0.8, 0.45], [0, 1.1]]) lewe(cx + a * w - w * 0.42, cy + b * h - h * 0.4, k); });
+      else if (id === 'b') { v(px, y, k); wierzch2.push(() => { g.fillStyle = odcien(k, -0.45); g.beginPath(); g.arc(px + w / 2, y + h * 0.5, w * 0.62, 0, 7); g.fill(); g.fillStyle = odcien(k, 0.12); g.beginPath(); g.arc(px + w * 0.45, y + h * 0.42, w * 0.46, 0, 7); g.fill(); g.fillStyle = odcien(k, 0.4); g.beginPath(); g.arc(px + w * 0.32, y + h * 0.25, w * 0.14, 0, 7); g.fill(); }); }
       else if (czyWarkocz(id)) {
         const n = szerokoscWarkocza(r, x), { wierzch, spod } = podzialWarkocza(n), lewo = id === 'L' || id === 'G', purl = id === 'G' || id === 'H';
         // pasmo = grupa oczek idąca skosem przez kilka rzędów; przednie ma ciemny brzeg, więc widać, że leży na wierzchu
-        const G0 = y + h * 2.1, G1 = y - h * 1.1, KR = 4;
+        const wyz = Math.max(0, n - 6) * 0.6, G0 = y + h * (2.1 + wyz), G1 = y - h * (1.1 + wyz), KR = 4 + Math.round(wyz * 2);
         const pasmo = (od, ile, prz, lw, brzeg) => {
           const L0 = px + od * w, L1 = L0 + prz * w; if (brzeg) { g.fillStyle = odcien(kolor, -0.62); g.beginPath(); g.moveTo(L0 - w * 0.16, G0 + h); g.lineTo(L1 - w * 0.16, G1); g.lineTo(L1 + (ile + 0.16) * w, G1); g.lineTo(L0 + (ile + 0.16) * w, G0 + h); g.fill(); }
           for (let t = 0; t <= KR; t++) for (let q = 0; q < ile; q++) { const cx = L0 + (prz * w * t) / KR + q * w, cy = G0 + ((G1 - G0) * t) / KR; if (lw) lewe(cx, cy, k); else v(cx, cy, k, (prz / KR) * 0.85); }
         };
         for (let q = 0; q < n; q++) v(px + q * w, y, odcien2(k));
-        wierzch2.push(() => { g.fillStyle = odcien(kolor, -0.55); g.fillRect(px, G1, n * w, G0 - G1 + h);
+        wierzch2.push(() => { g.fillStyle = odcien(kolor, -0.42); g.fillRect(px, G1, n * w, G0 - G1 + h);
           if (lewo) { pasmo(0, spod, wierzch, purl, false); pasmo(spod, wierzch, -spod, false, true); } else { pasmo(wierzch, spod, -wierzch, purl, false); pasmo(0, wierzch, spod, false, true); } });
         x += n - 1;
       } else if (pw && pod?.[x] === 'o') { v(px, y, k); } else v(px, y, k);

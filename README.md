@@ -14,7 +14,7 @@ Na telefon trafia przez GitHub Pages: patrz [PUBLIKACJA.md](PUBLIKACJA.md).
 | `js/model` | schemat, szydełko (rzędy, liczenie oczek, układ rysunku), symbole, rachunek oczek, opis słowny, rozmiar robótki |
 | `js/obraz` | analiza zdjęć: kolory, perspektywa, dziurki, faktura, czytanie narysowanych schematów; `robotnik.js` liczy w tle |
 | `js/ui` | ekrany, edytor, tryb dziergania, rysowanie |
-| `js/dane` | wzory, lekcje, rysunki, słownik |
+| `js/dane` | wzory, techniki w grupach, lekcje, rysunki, słownik |
 | `js/ai.js` | nieobowiązkowa pomoc AI z własnym kluczem |
 | `narzedzia` | serwer lokalny, lista plików offline, ikony |
 | `tests` | testy |

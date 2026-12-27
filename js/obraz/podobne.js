@@ -3,7 +3,7 @@ import { WZORY, ODMIANY, schematWzoru } from '../dane/wzory.js';
 import { dopasujWzor } from './porownaj-wzory.js';
 
 const jednostka = (w) => { const s = schematWzoru(w); return s.komorki.map((r) => r.slice(s.powt.x0, s.powt.x1 + 1)); };
-export const KANDYDACI = [...WZORY.filter((w) => w.kat === 'azur' && !w.bezPowt && w.tp), ...ODMIANY];
+export const KANDYDACI = [...WZORY.filter((w) => w.kat === 'azur' && !w.bezPowt && w.tp && !w.nowy), ...ODMIANY];
 
 /**
  * Zwraca do `ile` wzorów [{ wzor, ocena 0–1, punkty }], z każdej rodziny najlepszy rozmiar. punkty = gdzie na zdjęciu wypadają dziurki wzoru (px).

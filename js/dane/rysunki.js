@@ -1,19 +1,19 @@
 // Własne rysunki do kursu: funkcje zwracają gotowy kod SVG. Kolory biorą się ze stylów aplikacji (klasy w css).
 const W = 320, H = 200;
-const svg = (t, opis, h = H) => `<svg class="rysunek" viewBox="0 0 ${W} ${h}" role="img" aria-label="${opis}">${t}</svg>`;
+export const svg = (t, opis, h = H) => `<svg class="rysunek" viewBox="0 0 ${W} ${h}" role="img" aria-label="${opis}">${t}</svg>`;
 /** Nitka: ciemny obrys + jaśniejszy środek. kl: '' zwykła, 'n2' wyróżniona (nowa), 'n3' trzecia. */
-const nit = (d, kl = '', gr = 9, anim = false) => `<path class="nit-o ${kl}" d="${d}" stroke-width="${gr + 3}"/><path class="nit ${kl}${anim ? ' plynie' : ''}" d="${d}" stroke-width="${gr}"${anim ? ' pathLength="100"' : ''}/>`;
+export const nit = (d, kl = '', gr = 9, anim = false) => `<path class="nit-o ${kl}" d="${d}" stroke-width="${gr + 3}"/><path class="nit ${kl}${anim ? ' plynie' : ''}" d="${d}" stroke-width="${gr}"${anim ? ' pathLength="100"' : ''}/>`;
 /** Drut od (x1,y1) do ostrego końca w (x2,y2). */
-function drut(x1, y1, x2, y2, kl = '') { const L = Math.hypot(x2 - x1, y2 - y1), u = (x2 - x1) / L, v = (y2 - y1) / L, r = 5.5, p = (t, s) => `${(x1 + u * t - v * s).toFixed(1)} ${(y1 + v * t + u * s).toFixed(1)}`; return `<path class="drut ${kl}" d="M${p(0, -r)}L${p(L - 22, -r)}L${p(L, 0)}L${p(L - 22, r)}L${p(0, r)}Z"/>`; }
-const strz = (d, kl = '') => `<path class="strz ${kl}" d="${d}" marker-end="url(#grot)"/>`;
-const GROT = '<defs><marker id="grot" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path class="grot" d="M0 0L10 5L0 10Z"/></marker></defs>';
-const txt = (x, y, t, a = 'middle', kl = '') => `<text class="${kl}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+export function drut(x1, y1, x2, y2, kl = '') { const L = Math.hypot(x2 - x1, y2 - y1), u = (x2 - x1) / L, v = (y2 - y1) / L, r = 5.5, p = (t, s) => `${(x1 + u * t - v * s).toFixed(1)} ${(y1 + v * t + u * s).toFixed(1)}`; return `<path class="drut ${kl}" d="M${p(0, -r)}L${p(L - 22, -r)}L${p(L, 0)}L${p(L - 22, r)}L${p(0, r)}Z"/>`; }
+export const strz = (d, kl = '') => `<path class="strz ${kl}" d="${d}" marker-end="url(#grot)"/>`;
+export const GROT = '<defs><marker id="grot" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path class="grot" d="M0 0L10 5L0 10Z"/></marker></defs>';
+export const txt = (x, y, t, a = 'middle', kl = '') => `<text class="${kl}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
 
 const Y = 74; // wysokość, na której leżą druty
-const petlaTyl = (x, kl, y = Y) => nit(`M${x - 8} ${y + 52}C${x - 15} ${y + 24} ${x - 14} ${y - 14} ${x} ${y - 15}`, kl);
-const petlaPrzod = (x, kl, y = Y) => nit(`M${x} ${y - 15}C${x + 14} ${y - 14} ${x + 15} ${y + 24} ${x + 8} ${y + 52}`, kl);
+export const petlaTyl = (x, kl, y = Y) => nit(`M${x - 8} ${y + 52}C${x - 15} ${y + 24} ${x - 14} ${y - 14} ${x} ${y - 15}`, kl);
+export const petlaPrzod = (x, kl, y = Y) => nit(`M${x} ${y - 15}C${x + 14} ${y - 14} ${x + 15} ${y + 24} ${x + 8} ${y + 52}`, kl);
 /** Kolumna dzianiny pod oczkiem: litery V. */
-const kolumna = (x, ile = 3, kl = '', y = Y + 50) => Array.from({ length: ile }, (_, i) => { const a = y + (ile - 1 - i) * 22; return nit(`M${x - 9} ${a}Q${x - 8} ${a + 14} ${x} ${a + 24}`, kl, 8) + nit(`M${x + 9} ${a}Q${x + 8} ${a + 14} ${x} ${a + 24}`, kl, 8); }).join('');
+export const kolumna = (x, ile = 3, kl = '', y = Y + 50) => Array.from({ length: ile }, (_, i) => { const a = y + (ile - 1 - i) * 22; return nit(`M${x - 9} ${a}Q${x - 8} ${a + 14} ${x} ${a + 24}`, kl, 8) + nit(`M${x + 9} ${a}Q${x + 8} ${a + 14} ${x} ${a + 24}`, kl, 8); }).join('');
 const LX = [150, 122, 94, 66, 38], PX = [206, 234, 262, 290];
 
 /**
@@ -37,7 +37,7 @@ function scena({ lewe = 4, prawe = 1, razem = 1, faza = 'spokoj', rodzaj = 'praw
   return svg(t + extra, opis);
 }
 
-const owalPalec = (x, y, w, h, o = 0) => `<g transform="rotate(${o} ${x} ${y})"><rect class="palec" x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${w / 2}"/><path class="paznokiec" d="M${x - w * 0.28} ${y - h / 2 + w * 0.5}a${w * 0.28} ${w * 0.32} 0 0 1 ${w * 0.56} 0v${w * 0.3}h-${w * 0.56}z"/></g>`;
+export const owalPalec = (x, y, w, h, o = 0) => `<g transform="rotate(${o} ${x} ${y})"><rect class="palec" x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${w / 2}"/><path class="paznokiec" d="M${x - w * 0.28} ${y - h / 2 + w * 0.5}a${w * 0.28} ${w * 0.32} 0 0 1 ${w * 0.56} 0v${w * 0.3}h-${w * 0.56}z"/></g>`;
 
 export const RYS = {
   prawe: [

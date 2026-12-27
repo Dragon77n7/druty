@@ -116,7 +116,17 @@ export function rozwinRzad(s, y, razy) {
  * Kontrola dziewiarska. Zwraca listę ostrzeżeń { y, tekst, roznica }.
  * Zasada: rząd musi zużyć dokładnie tyle oczek, ile zostawił rząd poprzedni.
  */
+/** Kolor nitki, którą w mozaice przerabia się wiersz y. Kolory zmieniają się co wiersz, a pierwszy wiersz jest w kolorze s.mozaika.start. */
+export const kolorMozaiki = (s, y) => (y % 2 ? 1 - s.mozaika.start : s.mozaika.start);
+/** W mozaice kratkę innego koloru zdejmuje się z poprzedniego rzędu, więc pod nią musi być ten sam kolor. */
+function sprawdzMozaike(s) {
+  const uwagi = [];
+  for (let y = 0; y < s.h; y++) { const zle = s.komorki[y].findIndex((c, x) => c !== kolorMozaiki(s, y) && (y ? s.komorki[y - 1][x] !== c : true)); if (zle >= 0) uwagi.push({ y, roznica: 0, tekst: `Rząd ${nrRzedu(s, y)}: oczka ${s.w - zle} od prawej nie da się zdjąć w tym kolorze, bo pod nim jest inny kolor.` }); }
+  return uwagi;
+}
+
 export function sprawdz(s) {
+  if (s.mozaika) return sprawdzMozaike(s);
   if (s.typ === 'kolor') return [];
   const uwagi = [], licz = s.komorki.map((r) => oczkaRzedu(r));
   for (let y = 1; y < s.h; y++) {

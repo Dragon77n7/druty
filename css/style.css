@@ -117,3 +117,10 @@ body:has(.edytor) .dymek{bottom:auto;top:72px}
 .mini.cale canvas{min-width:0;min-height:0;max-width:100%;max-height:100%}
 .foto-sz{max-height:62vh}.wybor-rzedu .maly{font-size:1rem;margin-left:auto}
 .okr-obraz{display:block;margin:.6rem auto;max-width:100%;max-height:44vh}.kolo-lekcja canvas{display:block;margin:auto;max-width:100%;max-height:320px}
+/* katalog technik */
+.ksztalt{fill:#dcefec;stroke:var(--nitka-o);stroke-width:2}.otwor{fill:#fbf9fd;stroke:var(--nitka-o);stroke-width:2}.punkt{fill:var(--nitka2);stroke:var(--nitka2-o);stroke-width:1.5}.kreskowana{fill:none;stroke:#241d30;stroke-width:3;stroke-dasharray:8 6}.obrys{fill:none;stroke:#241d30;stroke-width:1.5}.rysunek text.pomin{font-size:18px;fill:#8c1f48}
+.czesc{stroke:#241d30;stroke-width:1.2;fill:#dcefec}.czesc.c1{fill:#f6c7d9}.czesc.c2{fill:#f3d591}.czesc.c3{fill:#a9d5cf}.czesc.c4{fill:#c9bde2}
+.techniki{list-style:none;padding:0;margin:0}.techniki a{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;padding:12px 2px;border-bottom:1px solid var(--linia);color:inherit;text-decoration:none}.techniki small{grid-column:1/-1;color:var(--cichy);font-size:.94rem}.techniki strong .ikona{color:var(--ok);vertical-align:-4px;margin-left:6px}.grupa-t{scroll-margin-top:12px}.grupa-t>p{margin-top:0}
+.wynik-rowno{font-size:1.1rem;font-weight:600}.pola-dwa{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pola-dwa input{width:100%;min-height:48px;padding:8px 12px;font-size:1.1rem;border:1px solid var(--linia);border-radius:10px;background:var(--karta)}
+@media(min-width:900px){.techniki{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}}
+.dz-kolor{display:inline-flex;align-items:center;gap:7px;background:none;border:1px solid var(--linia);color:inherit}.dz-kolor .probka{width:18px;height:18px;border-radius:5px}

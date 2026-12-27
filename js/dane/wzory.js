@@ -2,8 +2,9 @@
 // (motywy są tradycyjne, wspólne dla dziewiarstwa z całego świata).
 // Napisy czyta się tak, jak wygląda schemat: pierwszy = górny rząd, ostatni = rząd 1.
 import { zNapisow } from '../model/schemat.js';
+import { NOWE } from './wzory-nowe.js';
 
-export const KATEGORIE = { tekstury: 'Proste faktury', azur: 'Ażur', warkocze: 'Warkocze', kolor: 'Wzory kolorowe' };
+export const KATEGORIE = { tekstury: 'Proste faktury', sciagacze: 'Ściągacze', wypukle: 'Wypukłe i zdejmowane', azur: 'Ażur', warkocze: 'Warkocze', kolor: 'Wzory kolorowe', mozaika: 'Mozaika' };
 export const TRUDNOSC = { 1: 'łatwy', 2: 'średni', 3: 'trudny' };
 
 /** Rząd o szerokości w: same prawe, a w podanych kolumnach inne symbole. Dwa zmniejszenia w tym samym miejscu dają potrójne. */
@@ -25,8 +26,8 @@ const W = [
   // ───── Proste faktury ─────
   { id: 'ponczoszniczy', nazwa: 'Ścieg pończoszniczy', kat: 'tekstury', trud: 1, opis: 'Najpopularniejsza dzianina świata: gładki przód z rzędami literek V. Brzegi lubią się zwijać, to normalne.', na: 'swetry, czapki, tło dla innych wzorów', wiersze: razy(4, '||||||||') },
   { id: 'francuski', nazwa: 'Ścieg francuski', kat: 'tekstury', trud: 1, opis: 'Przerabiasz ciągle na prawo, z obu stron. Najlepszy pierwszy wzór: nie zwija się i wygląda tak samo z przodu i z tyłu.', na: 'pierwszy szalik, kocyki, brzegi', wiersze: ['--------', '||||||||', '--------', '||||||||'] },
-  { id: 'sciagacz1', nazwa: 'Ściągacz 1 × 1', kat: 'tekstury', trud: 1, opis: 'Na zmianę jedno prawe i jedno lewe. Rozciąga się i sprężyście wraca.', na: 'mankiety, brzegi czapek, dekolty', wiersze: razy(4, '|-|-|-|-') },
-  { id: 'sciagacz2', nazwa: 'Ściągacz 2 × 2', kat: 'tekstury', trud: 1, opis: 'Dwa prawe, dwa lewe. Wyraźniejsze prążki niż w ściągaczu 1 × 1.', na: 'czapki, golfy, skarpetki', wiersze: razy(4, '||--||--') },
+  { id: 'sciagacz1', nazwa: 'Ściągacz 1 × 1', kat: 'sciagacze', trud: 1, opis: 'Na zmianę jedno prawe i jedno lewe. Rozciąga się i sprężyście wraca.', na: 'mankiety, brzegi czapek, dekolty', wiersze: razy(4, '|-|-|-|-') },
+  { id: 'sciagacz2', nazwa: 'Ściągacz 2 × 2', kat: 'sciagacze', trud: 1, opis: 'Dwa prawe, dwa lewe. Wyraźniejsze prążki niż w ściągaczu 1 × 1.', na: 'czapki, golfy, skarpetki', wiersze: razy(4, '||--||--') },
   { id: 'ryz', nazwa: 'Ryż', kat: 'tekstury', trud: 1, opis: 'Oczka prawe i lewe na przemian, a w każdym rzędzie odwrotnie. Powierzchnia wygląda jak rozsypane ziarenka.', na: 'szaliki, brzegi, torebki', wiersze: ['-|-|-|-|', '|-|-|-|-', '-|-|-|-|', '|-|-|-|-'] },
   { id: 'ryz-podwojny', nazwa: 'Ryż podwójny', kat: 'tekstury', trud: 1, opis: 'Jak ryż, ale zamiana następuje co dwa rzędy. Ziarenka są wyższe i bardziej wyraźne.', na: 'swetry, kominy', wiersze: ['-|-|-|-|', '-|-|-|-|', '|-|-|-|-', '|-|-|-|-'] },
   { id: 'koszyczek', nazwa: 'Koszyczek', kat: 'tekstury', trud: 1, opis: 'Kwadraty z oczek prawych i lewych układają się jak plecionka z wikliny.', na: 'koce, poduszki, szaliki', wiersze: [...razy(4, '----||||'), ...razy(4, '||||----')] },
@@ -77,12 +78,13 @@ const W = [
   { id: 'kotek', nazwa: 'Siedzący kotek', kat: 'kolor', trud: 2, opis: 'Mały kot z podwiniętym ogonem. Dobry na kieszonkę albo poduszkę.', na: 'kieszonki, poduszki, swetry dla dzieci', bezPowt: true, paleta: ['#f2dfc4', '#3a3340', '#e0a526'],
     wiersze: ['0000000000000000', '0010001000000000', '0011011000000000', '0011111000000000', '0012121000001100', '0011111000000010', '0001110000000010', '0011111100000010', '0011111110000010', '0011111111000110', '0011111111101100', '0011011111111000', '0011011111110000', '0000000000000000'] },
 ];
+W.push(...NOWE); { const kol = Object.keys(KATEGORIE); W.sort((a, b) => kol.indexOf(a.kat) - kol.indexOf(b.kat) || a.trud - b.trud); } // grupami, od najłatwiejszych
 
 /** Zwraca nowy, niezależny schemat wzoru (do podglądu albo edytora). */
 export function schematWzoru(w) {
   const h = w.wiersze.length, sz = w.wiersze[0].length;
   const zakres = w.powt ?? [0, sz - 1];
-  const s = zNapisow(w.wiersze, { nazwa: w.nazwa, typ: w.kat === 'kolor' ? 'kolor' : 'oczka', tylkoPrawa: !!w.tp, paleta: (w.paleta ?? []).map((hex) => ({ hex })), powt: w.bezPowt ? null : { x0: zakres[0], x1: zakres[1], y0: 0, y1: h - 1 } });
+  const s = zNapisow(w.wiersze, { nazwa: w.nazwa, typ: w.kat === 'kolor' || w.kat === 'mozaika' ? 'kolor' : 'oczka', tylkoPrawa: !!w.tp, ...(w.kat === 'mozaika' ? { mozaika: { start: w.start } } : {}), paleta: (w.paleta ?? []).map((hex) => ({ hex })), powt: w.bezPowt ? null : { x0: zakres[0], x1: zakres[1], y0: 0, y1: h - 1 } });
   s.zWzoru = w.id;
   return s;
 }

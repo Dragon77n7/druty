@@ -11,12 +11,13 @@ import { SLOWNIK } from '../dane/slownik.js';
 import { zNapisow } from '../model/schemat.js';
 import { obrazSchematu, obrazDzianiny } from './rysuj.js';
 import { kafelek } from './edytor.js';
+import { TECHNIKI } from '../dane/techniki.js';
 import { ustawienia, zmienUstawienia } from '../magazyn.js';
 
 export function ekranKurs() {
   const zr = new Set(ustawienia().lekcje);
   const lista = (L) => el('ol.lekcje', L.map((l) => el('li', el('a', { href: `#/kurs/${l.id}`, class: zr.has(l.id) ? 'zrobiona' : null }, el('span', el('strong', l.nazwa), el('small', l.czas)), zr.has(l.id) ? ikona('ok', 22) : ''))));
-  return el('main.ekran', el('h1', 'Kurs od zera'), el('p', 'Krótkie lekcje po kolei. Najlepiej czytać z drutami albo szydełkiem w ręku.'), el('h2', 'Druty'), lista(LEKCJE), el('h2', 'Szydełko'), lista(LEKCJE_SZ), el('a.duzy.cichy', { href: '#/slownik' }, 'Słownik pojęć i skrótów'));
+  return el('main.ekran', el('h1', 'Kurs od zera'), el('p', 'Krótkie lekcje po kolei. Najlepiej czytać z drutami albo szydełkiem w ręku.'), el('a.wiersz', { href: '#/techniki' }, el('span', el('strong', 'Techniki na druty'), el('span', `${TECHNIKI.length} sposobów w grupach: nabieranie, skarpetki, kolor, wykończenie i inne`))), el('h2', 'Druty'), lista(LEKCJE), el('h2', 'Szydełko'), lista(LEKCJE_SZ), el('a.duzy.cichy', { href: '#/slownik' }, 'Słownik pojęć i skrótów'));
 }
 export function ekranLekcja(id) {
   const SZ = LEKCJE_SZ.some((l) => l.id === id), L = SZ ? LEKCJE_SZ : LEKCJE, n = L.findIndex((l) => l.id === id), l = L[n]; if (!l) return el('main.ekran', el('h1', 'Nie ma takiej lekcji'), el('a.duzy', { href: '#/kurs' }, 'Wszystkie lekcje')); const nast = L[n + 1];

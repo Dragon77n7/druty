@@ -69,10 +69,11 @@ for (const w of WZORY) {
     const l = s.komorki.map((_, y) => M.oczkaRzedu(M.rozwinRzad(s, y, n)));
     t(`${w.id}: ${n} powtórzeń`, l.every((x, y) => x.zuzywa === l[(y + l.length - 1) % l.length].tworzy), JSON.stringify(l));
   }
+  if (s.typ === 'kolor' && !w.bezPowt && s.mozaika) t(`${w.id}: mozaika łączy się w pionie`, s.h % 2 === 0 && s.komorki[0].every((c) => c === s.mozaika.start));
   for (const i of instrukcje(s)) t(`${w.id}: opis rzędu ${i.nr}`, i.tekst && !/undefined|NaN|\?/.test(i.tekst), i.tekst);
   t(`${w.id}: wstęp`, wstepOpisu(s).startsWith('Nabierz'));
 }
-for (const plik of ['testy-obraz.mjs', 'testy-dzianie.mjs', 'testy-pliki.mjs', 'testy-szydelko.mjs']) if (fs.existsSync(path.join(ROOT, 'tests', plik))) await (await import('./' + plik)).default(t, ROOT);
+for (const plik of ['testy-obraz.mjs', 'testy-dzianie.mjs', 'testy-pliki.mjs', 'testy-szydelko.mjs', 'testy-techniki.mjs']) if (fs.existsSync(path.join(ROOT, 'tests', plik))) await (await import('./' + plik)).default(t, ROOT);
 
 console.log(`${zle ? '✗' : '✓'} ${ok} sprawdzeń dobrych, ${zle} złych`);
 process.exitCode = zle ? 1 : 0;

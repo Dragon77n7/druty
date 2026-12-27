@@ -1,6 +1,6 @@
 // Dzięki temu plikowi aplikacja działa bez internetu.
 // Listę i numer wersji wpisuje program narzedzia/lista-plikow.mjs – nie zmieniaj ich ręcznie.
-const WERSJA = 'druty-87d3965d90';
+const WERSJA = 'druty-d280d88072';
 const PLIKI = [
   './',
   'index.html',
@@ -15,13 +15,17 @@ const PLIKI = [
   'js/dane/lekcje-szydelko.js',
   'js/dane/lekcje.js',
   'js/dane/rysunki-szydelko.js',
+  'js/dane/rysunki-techniki.js',
   'js/dane/rysunki.js',
   'js/dane/slownik.js',
+  'js/dane/techniki.js',
+  'js/dane/wzory-nowe.js',
   'js/dane/wzory-szydelko.js',
   'js/dane/wzory.js',
   'js/eksport.js',
   'js/magazyn.js',
   'js/model/instrukcje.js',
+  'js/model/rowno.js',
   'js/model/rozmiar.js',
   'js/model/schemat.js',
   'js/model/symbole.js',
@@ -59,6 +63,7 @@ const PLIKI = [
   'js/ui/szydelko-foto.js',
   'js/ui/szydelko-rys.js',
   'js/ui/szydelko.js',
+  'js/ui/techniki.js',
   'js/ui/wzory.js',
 ];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(WERSJA).then((c) => c.addAll(PLIKI.map((p) => new Request(p, { cache: 'reload' })))).then(() => self.skipWaiting())));

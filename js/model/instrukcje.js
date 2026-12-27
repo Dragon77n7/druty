@@ -1,10 +1,11 @@
 // Zamienia schemat na opis słowny, rząd po rzędzie.
 import { SYMBOLE, czyWarkocz, podzialWarkocza, tekstCzynnosci, ileOczek } from './symbole.js';
-import { czyPrawa, nrRzedu, oczkaRzedu, szerokoscWarkocza } from './schemat.js';
+import { kolorMozaiki, czyPrawa, nrRzedu, oczkaRzedu, szerokoscWarkocza } from './schemat.js';
 
 /** Czynności rzędu w kolejności przerabiania. Zwraca [{klucz, x, n}] – x to lewa kratka, n to liczba kratek. */
 export function czynnosciRzedu(s, y) {
   const r = s.komorki[y], prawa = czyPrawa(s, y), lista = [];
+  if (s.mozaika) { const k = kolorMozaiki(s, y); return r.map((c, x) => ({ klucz: c === k ? 'prawe' : 'zdjT', x, n: 1 })).reverse(); }
   for (let x = 0; x < r.length;) {
     const id = r[x];
     if (s.typ === 'kolor') { lista.push({ klucz: `k:${id}`, x, n: 1 }); x++; continue; }
@@ -22,6 +23,7 @@ export function czynnosciRzedu(s, y) {
  * oczka przerabia się tak, jak wyglądają. Zwraca czynności w kolejności przerabiania.
  */
 export function czynnosciPowrotne(s, y) {
+  if (s.mozaika) { const k = kolorMozaiki(s, y); return s.komorki[y].map((c, x) => ({ klucz: c === k ? 'lewe' : 'zdjP', x, n: 1 })); }
   const r = s.komorki[y], wyglad = [], gdzie = []; // wygląd kolejnych oczek (od lewej na schemacie): 'k' albo 'p'
   for (let x = 0; x < r.length; x++) {
     const id = r[x], x0 = x; while (gdzie.length < wyglad.length) gdzie.push(x0 - 1);
@@ -70,19 +72,20 @@ export function instrukcje(s, { jezyk = 'pl' } = {}) {
   for (let y = 0; y < s.h; y++) {
     const lista = czynnosciRzedu(s, y);
     let t;
-    if (s.powt && (s.powt.x0 > 0 || s.powt.x1 < s.w - 1)) {
-      const { x0, x1 } = s.powt, prawa = czyPrawa(s, y);
+    const zGwiazdkami = (lista, prawa) => {
+      const { x0, x1 } = s.powt;
       const lewy = lista.filter((c) => c.x < x0), srodek = lista.filter((c) => c.x >= x0 && c.x <= x1), prawy = lista.filter((c) => c.x > x1);
       const [pocz, kon] = prawa ? [prawy, lewy] : [lewy, prawy], k = (l) => tekst(l.map((c) => c.klucz), jezyk, s.paleta);
-      t = [pocz.length && k(pocz), srodek.length && `*${k(srodek)}*`, kon.length && k(kon)].filter(Boolean).join(', ');
-    } else t = tekst(lista.map((c) => c.klucz), jezyk, s.paleta);
-    const oczka = oczkaRzedu(s.komorki[y], s.typ).tworzy;
-    wynik.push({ nr: nrRzedu(s, y), y, powrotny: false, prawa: czyPrawa(s, y), tekst: t || (en ? 'nothing' : 'nic'), oczka });
+      return [pocz.length && k(pocz), srodek.length && `*${k(srodek)}*`, kon.length && k(kon)].filter(Boolean).join(', ');
+    }, boki = s.powt && (s.powt.x0 > 0 || s.powt.x1 < s.w - 1);
+    if (boki) t = zGwiazdkami(lista, czyPrawa(s, y)); else t = tekst(lista.map((c) => c.klucz), jezyk, s.paleta);
+    const oczka = oczkaRzedu(s.komorki[y], s.typ).tworzy, kolor = s.mozaika ? s.paleta[kolorMozaiki(s, y)].litera : null; if (kolor) t = `${en ? 'colour' : 'kolor'} ${kolor}: ${t}`;
+    wynik.push({ nr: nrRzedu(s, y), y, powrotny: false, prawa: czyPrawa(s, y), kolor, tekst: t || (en ? 'nothing' : 'nic'), oczka });
     if (s.tylkoPrawa) {
-      const klucze = czynnosciPowrotne(s, y).map((c) => c.klucz), jedno = new Set(klucze).size === 1;
+      const wracam = czynnosciPowrotne(s, y), klucze = wracam.map((c) => c.klucz), pocz = kolor ? `${en ? 'colour' : 'kolor'} ${kolor}: ` : '', jedno = new Set(klucze).size === 1;
       const jak = klucze[0] === 'lewe' ? ['wszystkie oczka na lewo', 'purl all sts'] : ['wszystkie oczka na prawo', 'knit all sts'];
-      wynik.push({ nr: nrRzedu(s, y) + 1, y, powrotny: true, prawa: !!s.okrazenia, oczka,
-        tekst: jedno ? jak[en ? 1 : 0] : tekst(klucze, jezyk, s.paleta) });
+      wynik.push({ nr: nrRzedu(s, y) + 1, y, powrotny: true, prawa: !!s.okrazenia, oczka, kolor,
+        tekst: pocz + (jedno ? jak[en ? 1 : 0] : boki ? zGwiazdkami(wracam, !!s.okrazenia) : tekst(klucze, jezyk, s.paleta)) });
     }
   }
   return wynik;
@@ -103,6 +106,7 @@ export function wstepOpisu(s) {
   } else if (s.powt) zdania.push(`Nabierz ${ileOczek(start)} albo dowolną wielokrotność tej liczby i powtarzaj cały rząd.`);
   else zdania.push(`Nabierz ${ileOczek(start)}.`);
   if (s.powt && s.powt.y1 > s.powt.y0) zdania.push(`Powtarzaj rzędy ${nrRzedu(s, s.powt.y0)}–${nrRzedu(s, s.powt.y1) + (s.tylkoPrawa ? 1 : 0)}.`);
-  if (s.typ === 'kolor') zdania.push(s.okrazenia ? 'Przerabiaj wszystko na prawo, zmieniając kolory według opisu.' : 'Rzędy nieparzyste przerabiaj na prawo, parzyste na lewo, zmieniając kolory według opisu.');
+  if (s.mozaika) zdania.push(`Kolor zmieniaj co dwa rzędy. Zacznij kolorem ${s.paleta[s.mozaika.start].litera}. Oczka zdejmuj jak do lewego.`);
+  else if (s.typ === 'kolor') zdania.push(s.okrazenia ? 'Przerabiaj wszystko na prawo, zmieniając kolory według opisu.' : 'Rzędy nieparzyste przerabiaj na prawo, parzyste na lewo, zmieniając kolory według opisu.');
   return zdania.join(' ');
 }
