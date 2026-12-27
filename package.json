@@ -1,0 +1,13 @@
+{
+  "name": "druty",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Druty - ze zdjęcia do schematu na druty (PWA)",
+  "scripts": {
+    "start": "node narzedzia/serwer.mjs",
+    "test": "node tests/testy.mjs",
+    "test:ui": "node tests/ui.mjs",
+    "test:zdjecia": "node tests/zdjecia.mjs"
+  }
+}

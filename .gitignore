@@ -1,0 +1,6 @@
+# Materiały tylko do testów na tym komputerze (cudze zdjęcia i schemat) - nigdy nie publikować
+przykład/
+zrób/
+tests/lokalne/
+tests/zrzuty/
+node_modules/

@@ -1,0 +1,69 @@
+# Wiedza o drutach użyta w aplikacji
+
+Notatki własnymi słowami. Z podanych stron nie skopiowano tekstów, zdjęć ani schematów.
+
+## Czytanie schematu
+- Jedna kratka to jedno oczko, jeden wiersz to jeden rząd. Czyta się od dołu do góry.
+- Rzędy prawej strony czyta się od prawej do lewej, rzędy lewej strony od lewej do prawej. W okrążeniach zawsze od prawej do lewej.
+- Schemat pokazuje przód. Ten sam symbol w rzędzie lewej strony przerabia się odwrotnie: kreska to wtedy oczko lewe.
+- W ażurach często rysuje się tylko rzędy nieparzyste, a powrotne przerabia na lewo.
+- „Brak oczka” to pusta kratka, która wyrównuje rysunek, gdy zmienia się liczba oczek.
+- Źródła: [Craft Yarn Council, symbole](https://www.craftyarncouncil.com/standards/knit-chart-symbols), [skróty](https://www.craftyarncouncil.com/standards/knitting-abbreviations), [gathered.how](https://www.gathered.how), [Purl Soho](https://www.purlsoho.com), [Brooklyn Tweed](https://www.brooklyntweed.com).
+
+## Rachunek oczek
+- Narzut dodaje jedno oczko, 2 razem zabiera jedno, 3 razem zabiera dwa. Jeśli szerokość ma zostać stała, te liczby muszą się w rzędzie znieść.
+- Każdy rząd musi zużyć dokładnie tyle oczek, ile zostawił poprzedni. Na tej zasadzie działają ostrzeżenia i automatyczne poprawki.
+- 2 razem na prawo pochyla się w prawo, przeciągnięcie i ssk w lewo, a s2kp układa się prosto.
+- Warkocz: oczka trzymane z przodu idą w lewo, trzymane z tyłu w prawo.
+
+## Próbka
+- Oczko jest szersze niż wyższe. Typowo na 10 cm wypada 20 oczek i 28 rzędów, dlatego kratka nie jest kwadratem, a zdjęcie trzeba przeliczyć.
+- Grubości włóczki i druty: [Craft Yarn Council](https://www.craftyarncouncil.com/standards/yarn-weight-system).
+
+## Wzory kolorowe
+- Żakard: zwykle dwa kolory w rzędzie, a nitki z tyłu mają być krótkie. Zalecana granica to 3–5 oczek; aplikacja ostrzega powyżej 5.
+- Intarsja: osobny kłębek na każdą plamę.
+
+## Początkujący
+- Jasna, gładka włóczka średniej grubości, druty 4–5 mm, około 20 oczek na pierwszą próbkę.
+- Błędy: spuszczone oczko ratuje się szydełkiem, a w ażurze pomaga nitka ratunkowa.
+
+## Blokowanie
+- Wełnę i ażur moczy się co najmniej 15 minut w letniej wodzie, odciska w ręczniku, rozpina nierdzewnymi szpilkami i zostawia do wyschnięcia.
+- Akryl reaguje słabo. Używa się lekkiej pary bez dotykania żelazkiem, bo włókno się topi, a zmiana jest trwała. Źródła nie są tu zgodne, więc najpierw próbka.
+- Źródła: [gathered.how](https://www.gathered.how/knitting-and-crochet/knitting/how-to-block-lace-knitting), [Knit Picks](https://tutorials.knitpicks.com/blocking-lace/), [LoveCrafts](https://www.lovecrafts.com/en-gb/c/article/how-to-block-your-knitting-and-crochet-projects), [Moogly](https://www.mooglyblog.com/steam-blocking-cotton-killing-acrylic/).
+
+## Polskie nazwy
+- Sprawdzane w słowniczkach: poranadzierganie.pl, wiolett.blogspot.com, maranciaki.pl.
+
+## Rozpoznawanie dzianiny ze zdjęcia
+- Naukowcy używają do tego sieci neuronowych uczonych na tysiącach próbek: [Neural Inverse Knitting](https://arxiv.org/abs/1902.02752) i nowsza praca [arXiv 2504.14007](https://arxiv.org/abs/2504.14007).
+- Ta aplikacja nie ma takiej sieci. Szuka dziurek, zgaduje siatkę i dopasowuje zmniejszenia tak, żeby zgadzał się rachunek oczek.
+
+- Kolejność pracy: wyrównanie światła → dziurki → rzędy i kolumny → szukanie powtórzeń → uśredniony motyw → „dzierganie na niby” (prosty model sprężynek sprawdza, który układ zmniejszeń wygina dzianinę tak jak na zdjęciu) → schemat.
+- Przy fakturze (oczka prawe i lewe) aplikacja porównuje jasne i ciemne pola w kratkach, szuka motywu i podaje nazwę ściegu.
+
+## Czytanie narysowanego schematu
+- `js/obraz/czytaj-schemat.js` szuka linii kratek, dzieli kratki na grupy podobnych znaków i zgaduje znaczenie każdej grupy. Niepewne znaki dobiera tak, żeby w kolejnych rzędach zgadzała się liczba oczek. Znaczenie potwierdza człowiek, bo każdy autor rysuje znaki po swojemu.
+- Schematy szydełkowe nie mają kratek, więc aplikacja ich nie czyta.
+
+## Zmierzona trafność (26.12.2026)
+Pomiar: `npm run test:zdjecia` i narzędzia w `tests/lokalne`. Cudze zdjęcia służą tylko do pomiaru na tym komputerze.
+
+| Zadanie | Wynik |
+|---|---|
+| Schemat na kartce, ramka na rogach siatki | 512 z 512 znaków |
+| Ten sam schemat, ramka krzywo ustawiona | 498 z 512 |
+| Ten sam schemat, ramka znaleziona przez aplikację bez poprawek | 510 z 512, zostaje do obcięcia kolumna z numerami |
+| Mały wydruk 31 × 15 | rozmiar dobry, wszystkie rodzaje znaków rozpoznane; rodzaj podwójnego zmniejszenia warto sprawdzić w legendzie |
+| Własne schematy narysowane przez aplikację | 12 z 12 bez błędu; przy kratkach 17 punktów rozmiar bywa zły |
+| Zielona dzianina: dziurki dokładnie na miejscu | 70% wskazanych, 68% prawdziwych |
+| Zielona dzianina: dziurki z tolerancją jednego oczka | 96% |
+| Zielona dzianina: wszystkie kratki | 67% (same oczka prawe dałyby 56%) |
+| Zielona dzianina: zmniejszenia | około 24–32% |
+| Fioletowa dzianina z zamkniętymi dziurkami | 0 z 10 wskazanych narzutów, tego aplikacja nie umie |
+
+- Starsze liczby (50% i 73%) pochodziły z błędnego pomiaru: wzorzec miał źle ustawione powtórzenie.
+- Schemat ze zdjęcia samej dzianiny to szkic. Wzorcowe schematy są tylko do dwóch zdjęć, więc na innych wynik może być gorszy albo lepszy.
+- Zdjęcie `zrób` nie ma wzorca, więc trafności nie zmierzono. Zdjęcie ma podpis, że utworzyła je sztuczna inteligencja, więc taki wzór może nie dać się wydziergać.
+- Na obrazach narysowanych przez samą aplikację wyniki są dużo lepsze (dziurki 100%), ale to łatwiejsze zadanie niż prawdziwe zdjęcie.

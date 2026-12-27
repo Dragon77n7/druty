@@ -1,0 +1,25 @@
+// Kurs i słownik.
+import { el, ikona } from './dom.js';
+import { LEKCJE } from '../dane/lekcje.js';
+import { RYS } from '../dane/rysunki.js';
+import { SLOWNIK } from '../dane/slownik.js';
+import { zNapisow } from '../model/schemat.js';
+import { obrazSchematu, obrazDzianiny } from './rysuj.js';
+import { kafelek } from './edytor.js';
+import { ustawienia, zmienUstawienia } from '../magazyn.js';
+
+export function ekranKurs() {
+  const zr = new Set(ustawienia().lekcje);
+  return el('main.ekran', el('h1', 'Kurs od zera'), el('p', 'Krótkie lekcje po kolei. Najlepiej czytać z drutami w ręku.'), el('ol.lekcje', LEKCJE.map((l) => el('li', el('a', { href: `#/kurs/${l.id}`, class: zr.has(l.id) ? 'zrobiona' : null }, el('span', el('strong', l.nazwa), el('small', l.czas)), zr.has(l.id) ? ikona('ok', 22) : '')))), el('a.duzy.cichy', { href: '#/slownik' }, 'Słownik pojęć i skrótów'));
+}
+export function ekranLekcja(id) {
+  const n = LEKCJE.findIndex((l) => l.id === id), l = LEKCJE[n]; if (!l) return el('main.ekran', el('h1', 'Nie ma takiej lekcji'), el('a.duzy', { href: '#/kurs' }, 'Wszystkie lekcje')); const nast = LEKCJE[n + 1];
+  const krok = (k) => { const s = k.s && zNapisow(k.s, { tylkoPrawa: !!k.tp }); return el('li', el('p', k.t), k.r ? el('div.rys-pole', { html: RYS[k.r[0]][k.r[1]]() }) : '', s ? el('div.para', obrazSchematu(s, { k: 28 }), k.bezDzianiny ? '' : obrazDzianiny({ ...s, powt: { x0: 0, x1: s.w - 1, y0: 0, y1: s.h - 1 } }, { oczko: 18, razyX: s.w < 9 ? 2 : 1, razyY: k.tp ? 1 : 2, kolor: '#5fa8a0' })) : ''); };
+  return el('main.ekran', el('a.powrot', { href: '#/kurs' }, ikona('wstecz', 18), 'Kurs'), el('h1.z-glifem', l.symbol ? kafelek(l.symbol, 40) : '', l.nazwa), el('p.wstep', l.wstep), el('ol.kroki-lekcji', l.kroki.map(krok)),
+    l.tabela ? el('div.tabela', el('table', el('caption', l.tabela.nazwa), el('thead', el('tr', l.tabela.glowka.map((g) => el('th', { scope: 'col' }, g)))), el('tbody', l.tabela.wiersze.map((w) => el('tr', w.map((c) => el('td', c))))))) : '', l.rada ? el('p.rada', el('strong', 'Wskazówka: '), l.rada) : '',
+    el('div.rzad-przyciskow', el('a.duzy', { href: nast ? `#/kurs/${nast.id}` : '#/wzory', onclick: () => zmienUstawienia({ lekcje: [...new Set([...ustawienia().lekcje, id])] }) }, nast ? `Dalej: ${nast.nazwa}` : 'Koniec kursu. Wybierz wzór')));
+}
+export function ekranSlownik() {
+  const lista = el('ul.slownik'); const maluj = (q = '') => { const s = q.trim().toLowerCase(), l = SLOWNIK.filter((w) => w.join(' ').toLowerCase().includes(s)); lista.replaceChildren(...(l.length ? l : []).map(([pl, sym, skr, en, op]) => el('li', sym ? kafelek(sym, 36) : el('span.bez-symbolu'), el('div', el('strong', pl), el('span.ang', ` ${skr} `), el('span.en', `(${en})`), el('br'), op)))); if (!l.length) lista.append(el('li', el('p', 'Nie ma takiego słowa. Spróbuj krótszego fragmentu.'))); }; maluj();
+  return el('main.ekran', el('a.powrot', { href: '#/kurs' }, ikona('wstecz', 18), 'Kurs'), el('h1', 'Słownik'), el('p', 'Wpisz polskie słowo albo angielski skrót z zagranicznego wzoru.'), el('input.szukaj', { type: 'search', 'aria-label': 'Szukaj w słowniku', placeholder: 'np. k2tog, narzut, yo', oninput: (e) => maluj(e.target.value) }), lista);
+}

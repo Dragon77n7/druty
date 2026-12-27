@@ -1,0 +1,17 @@
+{
+  "name": "Druty – ze zdjęcia do schematu",
+  "short_name": "Druty",
+  "description": "Zamień zdjęcie w schemat na druty. Wzory, kurs i licznik rzędów.",
+  "lang": "pl",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f1f6",
+  "theme_color": "#ad2453",
+  "icons": [
+    { "src": "ikony/ikona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "ikony/ikona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "ikony/ikona-maska-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
